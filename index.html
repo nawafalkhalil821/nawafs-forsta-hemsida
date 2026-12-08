@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NALEX | Luxury Watches</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b09;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    background: #080b09;
+    border-bottom: 1px solid #b99a5b;
+}
+
+.logo {
+    color: #c9a45c;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    letter-spacing: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+nav a:hover {
+    color: #c9a45c;
+}
+
+/* CAROUSEL */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+    background: #101b14;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.15)
+    );
+}
+
+.content {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+}
+
+.content h1 {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.content p {
+    color: #ddd;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.content span {
+    color: #c9a45c;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.btn {
+    display: inline-block;
+    background: #c9a45c;
+    color: black;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* PILAR */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid #c9a45c;
+    color: #c9a45c;
+    font-size: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.arrow:hover {
+    background: #c9a45c;
+    color: black;
+}
+
+.left {
+    left: 25px;
+}
+
+.right {
+    right: 25px;
+}
+
+/* PRICKAR */
+
+.dots {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #c9a45c;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #c9a45c;
+}
+
+/* TEXT */
+
+.intro {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.intro h2 {
+    color: #c9a45c;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    max-width: 650px;
+    margin: auto;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+/* PRODUKTER */
+
+.collection {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.collection h2 {
+    font-family: Georgia, serif;
+    color: #c9a45c;
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: #111812;
+    padding-bottom: 25px;
+    border: 1px solid #292b23;
+}
+
+.product img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin: 20px;
+}
+
+.product p {
+    color: #c9a45c;
+    margin-bottom: 20px;
+}
+
+.product a {
+    color: #c9a45c;
+    border: 1px solid #c9a45c;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 70px;
+    padding: 45px;
+    background: #050705;
+    text-align: center;
+    border-top: 1px solid #c9a45c;
+}
+
+footer h2 {
+    color: #c9a45c;
+    letter-spacing: 8px;
+    font-family: Georgia, serif;
+    font-size: 35px;
+}
+
+footer p {
+    color: #777;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+@media(max-width: 700px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 9px;
+    }
+
+    .carousel {
+        height: 500px;
+    }
+
+    .content h1 {
+        font-size: 43px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .arrow {
+        width: 40px;
+        height: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NALEX</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+</header>
+
+<!-- BILDKARUSELL -->
+
+<section class="carousel" id="home">
+
+    <div class="slide active"
+    style="background-image:url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1400')">
+        <div class="content">
+            <span>THE ART OF TIME</span>
+            <h1>Luxury is<br>Timeless.</h1>
+            <p>Discover the exclusive world of NALEX.</p>
+            <a href="#collection" class="btn">EXPLORE COLLECTION</a>
+        </div>
+    </div>
+
+    <div class="slide"
+    style="background-image:url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1400')">
+        <div class="content">
+            <span>EXCLUSIVE DESIGN</span>
+            <h1>Beyond<br>Ordinary.</h1>
+            <p>Elegance in every single detail.</p>
+            <a href="#collection" class="btn">DISCOVER MORE</a>
+        </div>
+    </div>
+
+    <div class="slide"
+    style="background-image:url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1400')">
+        <div class="content">
+            <span>NALEX COLLECTION</span>
+            <h1>Define<br>Your Time.</h1>
+            <p>A timeless statement of luxury.</p>
+            <a href="#collection" class="btn">VIEW COLLECTION</a>
+        </div>
+    </div>
+
+    <!-- VÄNSTERPIL -->
+    <button class="arrow left" onclick="changeSlide(-1)">&#10094;</button>
+
+    <!-- HÖGERPIL -->
+    <button class="arrow right" onclick="changeSlide(1)">&#10095;</button>
+
+    <div class="dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+
+</section>
+
+<section class="intro" id="about">
+    <h2>Welcome to NALEX</h2>
+    <p>
+        NALEX represents timeless elegance, exclusive design
+        and luxury. Discover watches created for those who
+        appreciate style, quality and individuality.
+    </p>
+</section>
+
+<section class="collection" id="collection">
+    <h2>Our Collection</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600">
+            <h3>NALEX Royal</h3>
+            <p>12 990 SEK</p>
+            <a href="#contact">DISCOVER</a>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600">
+            <h3>NALEX Classic</h3>
+            <p>9 990 SEK</p>
+            <a href="#contact">DISCOVER</a>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600">
+            <h3>NALEX Prestige</h3>
+            <p>15 990 SEK</p>
+            <a href="#contact">DISCOVER</a>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <h2>NALEX</h2>
+    <p>THE ART OF TIME · THE ART OF LUXURY</p>
+    <p>© 2026 NALEX. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+let current = 0;
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+}
+
+function changeSlide(direction) {
+    showSlide(current + direction);
+}
+
+function goToSlide(index) {
+    showSlide(index);
+}
+
+// Byt bild automatiskt var femte sekund
+setInterval(() => {
+    changeSlide(1);
+}, 5000);
+</script>
+
+</body>
+</html>
